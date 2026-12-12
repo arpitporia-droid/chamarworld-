@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CHAMARWORLD</title>
+<style>body{margin:0;font-family:Arial;background:#f4f6ff}header{background:#0b2a6b;color:#fff;padding:15px;text-align:center}button{padding:10px;margin:4px;border:0;border-radius:20px;background:#ffc107;font-weight:700;cursor:pointer}.card{background:#fff;margin:12px;padding:15px;border-radius:15px}select,input,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc;border-radius:10px}.btn{width:100%;background:#0b2a6b;color:#fff;padding:12px;border-radius:10px;font-size:16px}.item{border:1px solid #eee;padding:10px;border-radius:10px;background:#fafaff;margin:6px 0}</style>
+</head><body>
+<header><h1>🦬 CHAMARWORLD</h1><p>Pura Bharat - Ek Parivaar</p>
+<button onclick="show('home')">Home</button><button onclick="show('marital')">1 Marital</button><button onclick="show('business')">2 Business</button><button onclick="show('members')">3 Membership</button><button onclick="show('jobs')">4 Jobs</button><button onclick="show('services')">5 Services</button><button onclick="show('news')">6 News</button><button onclick="show('help')">7 Help</button><button onclick="show('contact')">8 Contact</button>
+</header>
+
+<div id="home" class="card"><h2>Home - Apna Area Chuno</h2>
+State <select id="state" onchange="loadDist()"><option>Haryana</option><option>Punjab</option><option>Rajasthan</option><option>Uttar Pradesh</option><option>Delhi</option><option>Bihar</option><option>Maharashtra</option></select>
+District <select id="dist"><option>Hisar</option><option>Hansi</option><option>Rohtak</option></select>
+Tehsil <select id="teh"><option>Hansi</option><option>Hisar</option><option>Barwala</option></select>
+Gaon / City / Town <input placeholder="Gaon / City / Town">
+<p>Fees - Marital 501 / Business 1000 / Member 100 / Services 500</p>
+<p>UPI Membership: <b>9017134100-2@ybl</b><br>UPI Business: <b>inmpvtltd-2@okhdfcbank</b></p></div>
+
+<div id="marital" class="card" style="display:none"><h2>1 Marital - Fees 501 - 1 Year</h2>
+State <select><option>Haryana</option><option>Punjab</option></select> District <select><option>Hisar</option><option>Hansi</option></select> Tehsil <select><option>Hansi</option><option>Hisar</option></select> <input placeholder="Gaon / City / Town">
+<input placeholder="Name"><input placeholder="Father Name"><input placeholder="Age"><input placeholder="Height - Jaise 5'6"><input placeholder="Qualification"><input placeholder="Occupation"><input placeholder="Self Gotra"><input placeholder="Mother Gotra"><input placeholder="Mother Village"><input placeholder="Grand Mother Gotra"><input placeholder="Grand Mother Village"><input placeholder="Post Office"><input placeholder="PIN"><select><option>Unmarried</option><option>Divorcee</option><option>Widow</option></select><input placeholder="Children"><button class="btn" onclick="alert('Marital Submit Ho Gaya!')">Submit</button></div>
+
+<div id="business" class="card" style="display:none"><h2>2 Business Partner - Fees 1000</h2>
+State <select><option>Haryana</option></select> District <select><option>Hisar</option></select> Tehsil <select><option>Hansi</option></select> <input placeholder="Gaon / City / Town">
+<input placeholder="Name"><input placeholder="Father Name"><input placeholder="Age"><input placeholder="Phone - Hide Rahega"><button class="btn" onclick="alert('Business Submit Ho Gaya!')">Submit</button></div>
+
+<div id="members" class="card" style="display:none"><h2>3 Membership - Fees 100</h2>
+State <select><option>Haryana</option></select> District <select><option>Hisar</option></select> Tehsil <select><option>Hansi</option></select> <input placeholder="Gaon / City / Town">
+<input placeholder="Name"><input placeholder="Father Name"><input placeholder="Age"><button class="btn" onclick="alert('Member Submit Ho Gaya!')">Submit</button></div>
+
+<div id="jobs" class="card" style="display:none"><h2>4 Jobs</h2>
+<select id="jobCat" onchange="showJobs()"><option>Helper</option><option>Security Guard</option><option>Driver</option><option>Heavy Driver</option><option>Warehouse</option><option>Job Abroad</option></select>
+State <select><option>Haryana</option></select> District <select><option>Hisar</option></select> Tehsil <select><option>Hansi</option></select> <input placeholder="Gaon / City / Town">
+<input placeholder="Name"><input placeholder="Father Name"><input placeholder="Age"><input placeholder="Post"><input placeholder="Mobile No"><input placeholder="Salary"><button class="btn" onclick="alert('Job Submit Ho Gaya!')">Submit</button><div id="jobList"></div></div>
+
+<div id="services" class="card" style="display:none"><h2>5 Services - Fees 500 / Year</h2>
+State <select><option>Haryana</option></select> District <select><option>Hisar</option></select> Tehsil <select><option>Hansi</option></select> <input placeholder="Gaon / City / Town">
+<button onclick="showService('shop')">Shopkeeper</button><button onclick="showService('adv')">Advocate</button><button onclick="showService('mistri')">Mistri</button><button onclick="showService('govt')">Govt Employee</button><div id="serviceBox"><div class="item">Option Dabao</div></div>
+<input placeholder="Name"><input placeholder="Father Name"><input placeholder="Age"><input placeholder="Post"><input placeholder="Mobile No - Govt ka Hide"><input placeholder="Address"><button class="btn" onclick="alert('Services Submit Ho Gaya!')">Submit - 500</button></div>
+
+<div id="news" class="card" style="display:none"><h2>6 News & Event - Charge Lagega</h2><div id="newsList"><div class="item" id="news1"><b>Hansi ab 23wa Jila ban gaya!</b><br><button onclick="delNews('news1')">Hatayo</button></div></div>
+<input id="newsTitle" placeholder="News Title"><textarea id="newsDesc" placeholder="Poori Khabar"></textarea><button class="btn" onclick="addNews()">News Lagao</button></div>
+
+<div id="help" class="card" style="display:none"><h2>7 Help - Sirf Registered Member</h2><select><option>Home Related</option><option>Marital Related</option><option>Business Related</option><option>Jobs Related</option><option>Other</option></select>
+State <select><option>Haryana</option></select> District <select><option>Hisar</option></select> Tehsil <select><option>Hansi</option></select> <input placeholder="Gaon / City / Town">
+<input placeholder="Name"><textarea placeholder="Apni Samasya likho"></textarea><button class="btn" onclick="alert('Help Bhej Di! Jawab sirf aapko milega')">Submit</button></div>
+
+<div id="contact" class="card" style="display:none"><h2>8 Contact Us</h2><p>Email: <b>amptparia@gmail.com</b><br>Mobile: <b>9017134100</b><br>UPI: 9017134100-2@ybl / inmpvtltd-2@okhdfcbank</p><input placeholder="Naam"><input placeholder="Mobile"><textarea placeholder="Sandesh"></textarea><button class="btn" onclick="alert('Sandesh Bhej Diya!')">Submit</button></div>
+
+<script>
+function show(id){var ids=["home","marital","business","members","jobs","services","news","help","contact"];for(var i=0;i<ids.length;i++){document.getElementById(ids[i]).style.display=(ids[i]==id?"block":"none")}}
+function loadDist(){var s=document.getElementById("state").value;var d=document.getElementById("dist");d.innerHTML="";var list=s=="Haryana"?["Hisar","Hansi","Rohtak","Panipat"]:s=="Punjab"?["Amritsar","Ludhiana"]:["Hisar","Hansi"];list.forEach(function(v){var o=document.createElement("option");o.text=v;d.add(o)})}
+function showJobs(){var c=document.getElementById("jobCat").value;document.getElementById("jobList").innerHTML="<div class=item><b>"+c+" - Hansi</b><br>Salary: ____<br><button onclick=\"alert('Apply Ho Gaya!')\">Apply</button></div>"}
+function showService(t){var b=document.getElementById("serviceBox");if(t=="shop"){b.innerHTML="<select><option>Shoes Shop</option><option>Cloth Shop</option><option>Fruit Shop</option><option>Vegetable Shop</option><option>Halwai</option><option>Tent House</option><option>Doctor</option><option>Kirana</option><option>Saloon</option><option>Restaurant</option><option>Dhaba</option><option>Bakery</option><option>Furniture</option><option>Medical</option><option>Cycle</option><option>Motorcycle</option></select><div class=item>Suresh - Dukan - Barwala - Number Khula Hai</div>"}if(t=="adv"){b.innerHTML="<select><option>Criminal</option><option>Civil</option><option>Family</option><option>Corporate</option><option>Tax</option><option>Consumer</option><option>Govt</option></select><div class=item>Rajesh - Advocate - Hisar - Criminal</div>"}if(t=="mistri"){b.innerHTML="<select><option>Rajmistry</option><option>Carpenter</option><option>Painter</option><option>Gate / Grill</option><option>Electrician</option><option>Plumber</option><option>Tile Marble</option><option>A/C / Fridge</option><option>Motor Machine</option><option>Silai</option><option>Motor / Fan</option><option>Die / Chunni</option></select><div class=item>Ramesh - Mistri - Hansi</div>"}if(t=="govt"){b.innerHTML="<select><option>Police - Post</option><option>Patwari</option><option>JE</option><option>Teacher - Post</option><option>Bank</option><option>Clerk</option><option>Army</option><option>CRPF</option><option>BSF</option><option>Railway</option><option>Bijli</option><option>Post Office</option><option>Anganwadi</option><option>Roadways - Post</option><option>Doctor</option><option>Peon</option><option>Mali</option><option>Chowkidar</option><option>Tehsildar</option><option>SDM</option><option>Director - Vibhag</option></select><div class=item>Vikas - Govt - Hisar - Hide Hai - Only Admin Seen</div>"}}
+function addNews(){var t=document.getElementById("newsTitle").value;if(!t){alert("Pehle Title likho");return}var id="n"+Date.now();var div=document.createElement("div");div.className="item";div.id=id;div.innerHTML="<b>"+t+"</b><br>"+document.getElementById("newsDesc").value+"<br><button onclick=\"delNews('"+id+"')\">Hatayo</button>";document.getElementById("newsList").appendChild(div);document.getElementById("newsTitle").value="";document.getElementById("newsDesc").value="";alert("News Lag Gayi!")}
+function delNews(id){if(confirm("Hatani hai?")){document.getElementById(id).style.display="none";alert("News Hata Di!")}}
+showJobs();
+</script></body></html>
